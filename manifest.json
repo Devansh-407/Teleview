@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Teleview - Telegram Media Downloader",
+  "version": "2.0.0",
+  "description": "Download photos and videos from Telegram private channels with enhanced video playback",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://web.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/*"],
+      "js": ["content.js", "messenger.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["player.html", "overlay.html", "telegram-downloader-core.js", "telegram-downloader-a.js", "telegram-downloader-k.js", "icons/*"],
+      "matches": ["https://web.telegram.org/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Telegram Media Downloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}
