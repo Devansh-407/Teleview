@@ -64,6 +64,9 @@
       // Create overlay controls
       OverlayUI.createForVideo(video);
       
+      // Preserve preferred speed for this video
+      video.dataset.tvePreferredRate = (video.playbackRate || 1.0).toString();
+      
       // Mark video as enhanced
       video.dataset.tveEnhanced = 'true';
       
@@ -84,6 +87,10 @@
       
       video.addEventListener('play', () => {
         this.lastActiveVideo = video;
+        const preferred = parseFloat(video.dataset.tvePreferredRate);
+        if (!Number.isNaN(preferred) && video.playbackRate !== preferred) {
+          video.playbackRate = preferred;
+        }
       });
       
       video.addEventListener('timeupdate', () => {
@@ -173,12 +180,14 @@
     increaseSpeed(video) {
       const newRate = Math.min(video.playbackRate + 0.25, 4.0);
       video.playbackRate = newRate;
+      video.dataset.tvePreferredRate = newRate.toString();
       this.showFeedback(video, `${newRate.toFixed(2)}x`);
     },
 
     decreaseSpeed(video) {
       const newRate = Math.max(video.playbackRate - 0.25, 0.25);
       video.playbackRate = newRate;
+      video.dataset.tvePreferredRate = newRate.toString();
       this.showFeedback(video, `${newRate.toFixed(2)}x`);
     },
 
@@ -353,6 +362,7 @@
           e.stopPropagation();
           const speed = parseFloat(btn.dataset.speed);
           video.playbackRate = speed;
+          video.dataset.tvePreferredRate = speed.toString();
           speedValue.textContent = speed.toFixed(1) + 'x';
           
           // Update active state
